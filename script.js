@@ -1,4 +1,4 @@
-const API_URL =  "https://crudcrud.com/api/f9a58551a0d34033b661805139a705b3/bookmarks";
+const API_URL =  "https://6b0fe633c997849d0c5127c0.mockapi.io/bookmark";
 let editId = null;
 
 document.addEventListener("DOMContentLoaded",function (){
@@ -57,7 +57,7 @@ function displayBookMarks(bookM){
 
     bookM.forEach((bMark)=>{
         const  li = document.createElement("li");
-         li.id = bMark._id;
+         li.id = bMark.id;
         li.classList.add("mb-3");
          const name = document.createElement("span");
         name.textContent = bMark.bName;
@@ -83,7 +83,7 @@ function displayBookMarks(bookM){
         deleteBtn.classList.add("btn", "btn-danger", "btn-sm", "ms-3");
 
         deleteBtn.addEventListener("click",()=>{
-            deleteBookMark(bMark._id);
+            deleteBookMark(bMark.id);
         });
          li.append(name,link,editBtn,deleteBtn);
 
@@ -103,7 +103,7 @@ function editBookMark(data){
     bMarkInput.value=data.bName;
     bUrlInput.value=data.bUrl;
 
-    editId = data._id;
+    editId = data.id;
 
      document.querySelector("#btn").textContent = "UPDATE";
 }
@@ -143,4 +143,3 @@ function deleteBookMark(id){
             console.log(error);
         });
 }
-
